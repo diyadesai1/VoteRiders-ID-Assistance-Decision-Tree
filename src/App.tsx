@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { DecisionTree } from './components/DecisionTree';
-import { CreditCard, Settings, Moon, Sun, Type, RotateCcw, X } from 'lucide-react';
+import { Settings, Moon, Sun, Type, RotateCcw, X } from 'lucide-react';
 
 type Theme = 'light' | 'dark';
 type TextSize = 'small' | 'medium' | 'large';
@@ -110,47 +110,50 @@ export default function App() {
           backdropFilter: 'blur(10px)'
         }}
       >
-        <div className="max-w-4xl mx-auto px-8 py-8">
+        <div className="max-w-4xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
+            {/* Logo */}
             <div 
-              className="flex items-center gap-4 cursor-pointer"
+              className="flex items-center cursor-pointer"
               onClick={handleReset}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.opacity = '0.7';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.opacity = '1';
-              }}
+              onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.75'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
               style={{ transition: 'opacity 0.2s' }}
+              title="Click to restart"
             >
-              <div
-                className="rounded-2xl p-4"
-                style={{ backgroundColor: currentColors.success }}
-              >
-                <CreditCard className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className="mb-1" style={{ color: currentColors.text, fontWeight: '600', fontSize: '24px', letterSpacing: '-0.01em' }}>
-                  ID Assistance Decision Tree
-                </h1>
-                <p style={{ color: currentColors.textSecondary, fontSize: '15px' }}>
-                  Interactive decision tree to determine the appropriate assistance for voter ID needs
-                </p>
-              </div>
+              <img
+                src={theme === 'dark' ? '/vr_logo_dark_mode.png' : '/vr_logo_light_mode.png'}
+                alt="VoteRiders Logo"
+                className="h-10 w-auto"
+              />
             </div>
 
-            {/* Settings Button */}
-            <button
-              onClick={() => setShowSettings(!showSettings)}
-              className="p-3 rounded-xl transition-all duration-200 hover:scale-105"
-              style={{ 
-                backgroundColor: theme === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-                color: currentColors.text
-              }}
-              aria-label="Settings"
-            >
-              <Settings className="w-5 h-5" />
-            </button>
+            {/* Right side */}
+            <div className="flex items-center gap-3">
+              <span
+                className="text-sm hidden sm:block"
+                style={{ color: currentColors.textSecondary }}
+              >
+                Voter ID Assistance Tool
+              </span>
+              <div
+                style={{ width: '1px', height: '20px', backgroundColor: currentColors.border }}
+                className="hidden sm:block"
+              />
+              <button
+                onClick={() => setShowSettings(!showSettings)}
+                className="p-2 rounded-lg transition-all duration-200 hover:scale-105"
+                style={{ 
+                  backgroundColor: showSettings
+                    ? currentColors.primary + '22'
+                    : (theme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)'),
+                  color: showSettings ? currentColors.primary : currentColors.text
+                }}
+                aria-label="Settings"
+              >
+                <Settings className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       </header>

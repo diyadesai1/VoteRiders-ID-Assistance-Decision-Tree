@@ -102,7 +102,7 @@ export function DecisionTree({ theme, colors }: DecisionTreeProps) {
       },
 
       F: {
-        question: "Solved: Refer to VIDA as regular priority (do not tag in Slack). Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
+        question: "Solved: Refer to VIDA as regular priority. Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
         type: "regular"
       },
 
@@ -116,9 +116,7 @@ export function DecisionTree({ theme, colors }: DecisionTreeProps) {
 
       H: {
         question: () => {
-          if (selectedState === "Arizona") {
-            return "Needs just birth certificate for voter registration, housing, or employment?";
-          } else if (selectedState === "New Hampshire") {
+          if (selectedState === "Arizona" || selectedState === "New Hampshire" || selectedState === "Wyoming" || selectedState === "Louisiana") {
             return "Needs just birth certificate for voter registration, housing, or employment?";
           } else {
             return "Needs just birth certificate for housing or employment?";
@@ -147,12 +145,12 @@ export function DecisionTree({ theme, colors }: DecisionTreeProps) {
       },
 
       BC_URGENT: {
-        question: "Solved: Refer to VIDA as regular priority (do not tag in Slack). Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
+        question: "Solved: Refer to VIDA as regular priority. Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
         type: "regular"
       },
 
       BC_REGULAR: {
-        question: "Solved: Refer to VIDA as regular priority (do not tag in Slack). Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
+        question: "Solved: Refer to VIDA as regular priority. Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
         type: "regular"
       },
 
@@ -162,17 +160,17 @@ export function DecisionTree({ theme, colors }: DecisionTreeProps) {
       },
 
       J: {
-        question: "Solved: Refer to VIDA as regular priority (do not tag in Slack). Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
+        question: "Solved: Refer to VIDA as regular priority. Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
         type: "regular"
       },
 
       NVJ: {
-        question: "Solved: Refer to VIDA as regular priority (do not tag in Slack). Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
+        question: "Solved: Refer to VIDA as regular priority. Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
         type: "regular"
       },
 
       L: {
-        question: "Solved: Refer to VIDA as regular priority (do not tag in Slack). Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
+        question: "Solved: Refer to VIDA as regular priority. Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.",
         type: "regular"
       }
     };
@@ -180,7 +178,7 @@ export function DecisionTree({ theme, colors }: DecisionTreeProps) {
     // Add K1-K8 nodes for focus states
     Object.values(focusStateContacts).forEach(({ code }) => {
       nodes[code] = {
-        question: `Solved: Refer to VIDA as regular priority (do not tag in Slack). Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.`,
+        question: `Solved: Refer to VIDA as regular priority. Go over the <a href='https://drive.google.com/file/d/1v9CCQor2FMF6XFPu_sgFjx3o99ttNT1H/view' target='_blank' class='text-[#4A90E2] hover:text-[#1AC166] underline'>Voter Agreement</a> with the voter prior to sending the ticket to ID Assist and check the corresponding box in Zendesk.`,
         type: "regular"
       };
     });
